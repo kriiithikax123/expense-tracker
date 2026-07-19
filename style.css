@@ -1,0 +1,243 @@
+:root {
+  --bg: #f0f2f5;
+  --card: #ffffff;
+  --ink: #1f2733;
+  --muted: #7a8494;
+  --line: #e3e7ed;
+  --income: #2f8f5b;
+  --income-soft: #e3f3ea;
+  --expense: #c0473b;
+  --expense-soft: #fbe7e5;
+  --accent: #3b5bdb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  padding: 40px 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 28px 26px;
+  box-shadow: 0 2px 12px rgba(31, 39, 51, 0.06);
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 1.5rem;
+}
+
+.balance-row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.balance-box {
+  flex: 1;
+  min-width: 140px;
+  background: #eef1fb;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.balance-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.balance-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.mini-stats {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mini-stat {
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mini-stat.income { background: var(--income-soft); }
+.mini-stat.expense { background: var(--expense-soft); }
+
+.mini-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.mini-value {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.mini-stat.income .mini-value { color: var(--income); }
+.mini-stat.expense .mini-value { color: var(--expense); }
+
+#entry-form {
+  display: grid;
+  grid-template-columns: 1fr 90px;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+#entry-form input,
+#entry-form select {
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-family: inherit;
+}
+
+#desc-input { grid-column: 1 / 2; }
+#amount-input { grid-column: 2 / 3; }
+#type-input { grid-column: 1 / 2; }
+#category-input { grid-column: 2 / 3; }
+
+#entry-form button {
+  grid-column: 1 / 3;
+  padding: 10px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.section-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.category-bars {
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.category-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+}
+
+.category-bar-label {
+  width: 78px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.category-bar-track {
+  flex: 1;
+  background: #eef0f4;
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.category-bar-fill {
+  height: 100%;
+  background: var(--expense);
+  border-radius: 999px;
+}
+
+.category-bar-amount {
+  width: 70px;
+  text-align: right;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+
+.empty-note {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+#entry-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.entry-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.entry-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.entry-desc {
+  font-size: 0.92rem;
+}
+
+.entry-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.entry-amount {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.entry-amount.income { color: var(--income); }
+.entry-amount.expense { color: var(--expense); }
+
+.delete-entry {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.75rem;
+  margin-left: 10px;
+}
+
+.delete-entry:hover {
+  color: var(--expense);
+}
+
+.entry-right {
+  display: flex;
+  align-items: center;
+}
